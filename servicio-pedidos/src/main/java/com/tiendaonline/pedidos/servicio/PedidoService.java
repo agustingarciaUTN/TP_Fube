@@ -71,6 +71,7 @@ public class PedidoService {
         return PedidoResponse.desde(pedido);
     }
 
+    @Transactional(readOnly = true)
     public PedidoResponse cambiarEstado(UUID id, EstadoPedido estadoFinal) {
         Pedido pedido = pedidoRepository.findById(id).orElseThrow(() -> new PedidoNoEncontradoException("El pedido indicado no existe"));
 
